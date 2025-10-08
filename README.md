@@ -43,89 +43,137 @@ learn-from-the-best/
 └── .env.example        # Environment variables template
 ```
 
-## Setup
+## Quick Start
 
 ### Prerequisites
-- Python 3.11+
-- PostgreSQL 15+ with pgvector
+- Python 3.11+ (tested with 3.13.7)
+- PostgreSQL 15+ with pgvector extension
 - Node.js 18+
 - Ollama with Llama 3 model
 
-### Backend Setup
+### Installation
 
-1. Create virtual environment:
+1. **Install system dependencies** (macOS):
 ```bash
+# Install PostgreSQL 15
+brew install postgresql@15
+brew services start postgresql@15
+
+# Install pgvector
+brew install pgvector
+cd /tmp && git clone https://github.com/pgvector/pgvector.git
+cd pgvector && export PG_CONFIG=/opt/homebrew/opt/postgresql@15/bin/pg_config
+make && make install
+
+# Install Ollama
+brew install ollama
+brew services start ollama
+ollama pull llama3
+```
+
+2. **Set up backend**:
+```bash
+# Create virtual environment
 python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
+source venv/bin/activate
 
-2. Install dependencies:
-```bash
+# Install dependencies
 pip install -r requirements.txt
-```
 
-3. Set up environment variables:
-```bash
+# Set up environment variables
 cp .env.example .env
-# Edit .env with your configuration
+# Edit .env with your database username (default: your macOS username)
+
+# Initialize database and load Marcus Aurelius data
+python backend/init_db.py
+python backend/scripts/marcus_aurelius/download_meditations.py
+python backend/scripts/marcus_aurelius/parse_meditations.py
+python backend/scripts/marcus_aurelius/load_to_database.py
 ```
 
-4. Set up database:
-```bash
-# Create database
-createdb learn_from_the_best
-
-# Run migrations (coming soon)
-```
-
-### Frontend Setup
-
-1. Navigate to frontend directory:
+3. **Set up frontend**:
 ```bash
 cd frontend
-```
-
-2. Install dependencies:
-```bash
 npm install
-```
-
-3. Run development server:
-```bash
-npm run dev
 ```
 
 ### Running the Application
 
-1. Start PostgreSQL:
-```bash
-brew services start postgresql@15
-```
-
-2. Start Ollama:
-```bash
-brew services start ollama
-```
-
-3. Start backend (from project root):
+**Terminal 1 - Backend API**:
 ```bash
 source venv/bin/activate
-uvicorn backend.app.main:app --reload --port 8000
+cd backend
+uvicorn app.main:app --reload --port 8000
 ```
 
-4. Start frontend (in separate terminal):
+**Terminal 2 - Frontend**:
 ```bash
 cd frontend
 npm run dev
 ```
 
-Visit http://localhost:3000 to see the application.
+**Access the app**: http://localhost:3000
+
+### Testing the RAG Pipeline
+
+Test the backend directly:
+```bash
+source venv/bin/activate
+python backend/test_rag.py
+```
+
+## Current Features
+
+✅ **Working**:
+- Chat with Marcus Aurelius (633 passages from Meditations)
+- RAG pipeline with vector similarity search
+- Proper citations with source references
+- Clean, responsive UI
+- Real-time chat interface
+
+⏳ **TODO**:
+- Data collection for Sam Altman & Paul Graham
+- Multi-turn conversation history
+- Additional figures
+- Deployment
+
+## API Documentation
+
+### Endpoints
+
+**GET /api/figures**
+- Returns list of all available figures
+
+**GET /api/figures/{slug}**
+- Returns details for specific figure (e.g., `marcus-aurelius`)
+
+**POST /api/chat**
+- Body: `{ "figure_slug": "marcus-aurelius", "message": "your question" }`
+- Returns: Response with citations
+
+### Example Usage
+
+```bash
+# List figures
+curl http://localhost:8000/api/figures
+
+# Chat with Marcus Aurelius
+curl -X POST http://localhost:8000/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{"figure_slug": "marcus-aurelius", "message": "What is the nature of happiness?"}'
+```
 
 ## Development Status
 
-Currently in Milestone 1: Development Environment Setup ✅
+**Completed Milestones**: 6/11
+- ✅ Milestone 1: Development Environment Setup
+- ✅ Milestone 2: Database Schema & Setup
+- ✅ Milestone 3: Data Collection - Marcus Aurelius
+- ✅ Milestone 6: RAG Pipeline
+- ✅ Milestone 7: Backend API
+- ✅ Milestone 8: Frontend UI
 
-See [MILESTONES.md](MILESTONES.md) for detailed development plan.
+See [MILESTONES.md](MILESTONES.md) for detailed development plan and [DEVLOG.md](DEVLOG.md) for complete development history.
 
 ## Documentation
 
