@@ -76,7 +76,7 @@ def chat(
     figure_slug: str,
     query: str,
     top_k: int = 5,
-    min_similarity: float = 0.0
+    min_similarity: float = 0.4
 ) -> Dict:
     """
     Main RAG pipeline: retrieve context and generate response.

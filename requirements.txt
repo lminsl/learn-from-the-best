@@ -10,6 +10,9 @@ pgvector>=0.2.3
 sentence-transformers>=2.2.2
 ollama>=0.1.0
 
+# OpenAI (optional - for production deployment)
+openai>=1.0.0
+
 # Data Validation
 pydantic>=2.5.0
 pydantic-settings>=2.1.0

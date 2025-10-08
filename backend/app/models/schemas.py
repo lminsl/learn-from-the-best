@@ -32,7 +32,7 @@ class ChatRequest(BaseModel):
     figure_slug: str = Field(..., description="Slug of the figure to chat with")
     message: str = Field(..., min_length=1, description="User's question or message")
     top_k: int = Field(5, ge=1, le=10, description="Number of passages to retrieve")
-    min_similarity: float = Field(0.0, ge=0.0, le=1.0, description="Minimum similarity threshold")
+    min_similarity: float = Field(0.4, ge=0.0, le=1.0, description="Minimum similarity threshold")
 
 
 class ChatResponse(BaseModel):

@@ -41,7 +41,7 @@ def generate_response(
     full_system_prompt = full_system_prompt.replace("{query}", query)
 
     try:
-        # Call Ollama
+        # Call Ollama with temperature=0 for consistent, deterministic responses
         response = ollama.chat(
             model=model,
             messages=[
@@ -53,7 +53,10 @@ def generate_response(
                     'role': 'user',
                     'content': query
                 }
-            ]
+            ],
+            options={
+                'temperature': 0.0
+            }
         )
 
         return {
