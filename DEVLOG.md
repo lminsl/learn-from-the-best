@@ -212,4 +212,40 @@ learn-from-the-best/
 
 **Next Steps**: Begin Milestone 2 - Database Schema & Setup
 
+#### Milestone 2 Completed: Database Schema & Setup ✅
+**Date**: 2025-10-07
+
+**Completed Tasks**:
+- ✅ Created complete SQL schema with pgvector support
+- ✅ Created figures, sources, content, and embeddings tables
+- ✅ Implemented HNSW index for fast vector similarity search
+- ✅ Added foreign key constraints with CASCADE delete
+- ✅ Created database initialization script (init_db.py)
+- ✅ Added sample data for all three MVP figures
+- ✅ Created comprehensive database test suite
+
+**Database Schema**:
+- `figures` table: Stores figure metadata, bio, system prompts
+- `sources` table: Stores source materials with tier classification (primary/secondary/tertiary)
+- `content` table: Stores chunked text content with metadata
+- `embeddings` table: Stores 384-dimensional vectors with HNSW index
+
+**Testing Results**:
+- Schema creation: ✓ All 4 tables created successfully
+- Foreign key constraints: ✓ All constraints enforced correctly
+- CASCADE delete: ✓ Related records deleted properly
+- Vector similarity search: ✓ Working with cosine similarity
+- Sample data: ✓ 3 figures, 3 sources, 15 content chunks loaded
+- Embeddings generated: ✓ 15 embeddings with 384 dimensions
+
+**Sample Search Results**:
+- Query: "How do I get my first users?" → Found Paul Graham's advice with 61.95% similarity
+- Query: "How should I deal with difficult people?" → Found Marcus Aurelius's Stoic wisdom with 26.90% similarity
+- Figure-filtered search: ✓ Successfully filtered by specific figures
+
+**Git Commits**:
+- `65b0e30` - feat: add database schema and initialization scripts
+
+**Next Steps**: Begin Milestone 3 - Data Collection for Marcus Aurelius
+
 ---
