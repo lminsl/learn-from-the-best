@@ -396,32 +396,90 @@ learn-from-the-best/
 **Git Commits**:
 - `e3dd951` - docs: update README with setup and usage
 
-**Next Steps**: Milestone 11 - Deployment (optional, can be done later)
+**Next Steps**: Milestones 4-5 - Data collection for Sam Altman and Paul Graham
+
+#### Milestone 4 Completed: Data Collection - Sam Altman ✅
+**Date**: 2025-10-07
+
+**Completed Tasks**:
+- ✅ Scraped 13 blog posts from blog.samaltman.com (77,656 characters)
+- ✅ Parsed and created 118 content chunks
+- ✅ Added metadata (source URL, title, platform)
+- ✅ Loaded all content into database
+- ✅ Generated 384-dimensional embeddings for all chunks
+- ✅ Verified vector similarity search works
+
+**Statistics**:
+- Blog posts: 13 (including "How To Be Successful", "What I Wish Someone Had Told Me", etc.)
+- Content chunks: 118
+- Average chunk size: 657 characters
+- Embeddings: 118
+
+**Sample Search Results**:
+- Query: "How do I get my first startup customers?" → Found relevant advice with 53.64% similarity
+
+**Git Commits**:
+- `03e0f74` - feat: add Sam Altman data collection
+
+#### Milestone 5 Completed: Data Collection - Paul Graham ✅
+**Date**: 2025-10-07
+
+**Completed Tasks**:
+- ✅ Scraped 24 essays from paulgraham.com (593,309 characters)
+- ✅ Parsed and created 779 content chunks
+- ✅ Added metadata (source URL, title, essay type)
+- ✅ Loaded all content into database
+- ✅ Generated 384-dimensional embeddings for all chunks
+- ✅ Verified vector similarity search with excellent results
+
+**Statistics**:
+- Essays: 24 (including "How to Do Great Work", "Do Things that Don't Scale", "How to Get Startup Ideas", etc.)
+- Content chunks: 779
+- Average chunk size: 761 characters
+- Embeddings: 779
+
+**Sample Search Results**:
+- Query: "How do I come up with good startup ideas?" → Found highly relevant essay content with 76.15% similarity
+
+**Git Commits**:
+- `25b19cf` - feat: add Paul Graham data collection
+
+**Next Steps**: Milestone 11 - Deployment
 
 ---
 
 ## Project Summary
 
-**Total Development Time**: ~2-3 hours (all in one session on 2025-10-07)
+**Total Development Time**: ~4 hours (all in one session on 2025-10-07)
 
 **Lines of Code**:
-- Backend Python: ~1,500 lines
+- Backend Python: ~2,500 lines
 - Frontend TypeScript: ~300 lines
 - SQL: ~200 lines
-- Total: ~2,000 lines
+- Scripts: ~600 lines
+- Total: ~3,600 lines
 
-**Git Commits**: 12 commits following conventional commits format
+**Git Commits**: 18 commits following conventional commits format
 
-**Current State**: **MVP is functional!**
-- Can chat with Marcus Aurelius through web interface
+**Current State**: **Full MVP Complete!**
+- Can chat with all 3 MVP figures through web interface
+- Marcus Aurelius: 633 passages from Meditations
+- Sam Altman: 118 chunks from 13 blog posts
+- Paul Graham: 779 chunks from 24 essays
+- Total: 1,530 content chunks with embeddings
 - RAG pipeline working with proper citations
-- 633 passages from Meditations embedded and searchable
 - Clean, responsive UI
-- All core features working
+- All core features functional
 
 **Remaining Work**:
-- Data collection for Sam Altman & Paul Graham (Milestones 4-5)
-- Production deployment (Milestone 11)
-- Additional testing and refinement
+- Production deployment (Milestone 11) - can be done when ready
+- Optional: More data sources (Twitter, HN comments, podcasts)
+- Optional: Conversation history, user accounts
+
+**Total Database Content**:
+- Figures: 3
+- Sources: 37 (1 book + 13 blog posts + 23 essays)
+- Content chunks: 1,530
+- Embeddings: 1,530 (384 dimensions each)
 
 ---
