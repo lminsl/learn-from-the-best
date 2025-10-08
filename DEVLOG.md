@@ -278,4 +278,49 @@ learn-from-the-best/
 
 **Next Steps**: Skip Milestones 4-5 (data collection for Sam/Paul) for now, move to Milestone 6 - RAG Pipeline
 
+#### Milestone 6 Completed: RAG Pipeline - Core Functionality ✅
+**Date**: 2025-10-07
+
+**Completed Tasks**:
+- ✅ Created embedding generation service with sentence-transformers
+- ✅ Implemented vector database search with pgvector cosine similarity
+- ✅ Built context formatting for LLM with citation tracking
+- ✅ Integrated Ollama for response generation
+- ✅ Created end-to-end RAG pipeline
+- ✅ Tested successfully with Marcus Aurelius
+
+**Test Results**:
+- Query: "How should I deal with difficult people?"
+- Retrieved 3 relevant passages with 30.88% top similarity
+- Generated coherent Stoic advice response
+- Included 3 proper citations with footnote numbers
+- Response time: ~10 seconds including LLM generation
+
+**Git Commits**:
+- `ee3d8cc` - feat: implement RAG pipeline
+
+#### Milestone 7 Completed: Backend API - Core Endpoints ✅
+**Date**: 2025-10-07
+
+**Completed Tasks**:
+- ✅ Created FastAPI application with CORS support
+- ✅ Added Pydantic models for type-safe requests/responses
+- ✅ Implemented GET /api/figures (list all figures)
+- ✅ Implemented GET /api/figures/{slug} (get specific figure)
+- ✅ Implemented POST /api/chat (RAG-powered chat)
+- ✅ Added health check endpoint
+- ✅ Configured environment-based settings
+
+**API Endpoints**:
+- `GET /` - Root endpoint with API info
+- `GET /health` - Health check
+- `GET /api/figures` - List all available figures
+- `GET /api/figures/{slug}` - Get specific figure details
+- `POST /api/chat` - Chat with a figure (body: {figure_slug, message, top_k?, min_similarity?})
+
+**Git Commits**:
+- `a1ddfa9` - feat: implement backend API endpoints
+
+**Next Steps**: Milestone 8 - Frontend UI (basic chat interface)
+
 ---
